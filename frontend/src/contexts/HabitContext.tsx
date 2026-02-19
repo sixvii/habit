@@ -33,7 +33,7 @@ export function HabitProvider({ children }: { children: ReactNode }) {
     if (!user) { setHabits([]); setLoading(false); return; }
     setLoading(true);
     try {
-      const res = await fetch(`/api/habits/${user._id}`);
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/habits/${user._id}`);
       const result = await res.json();
       if (res.ok && result.habits) {
         setHabits(result.habits.map((h: any) => ({
@@ -64,7 +64,7 @@ export function HabitProvider({ children }: { children: ReactNode }) {
   const addHabit = useCallback(async (habit: Omit<Habit, "id" | "completions" | "createdAt" | "order">) => {
     if (!user) return;
     try {
-      const res = await fetch('/api/habits', {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/habits`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -94,7 +94,7 @@ export function HabitProvider({ children }: { children: ReactNode }) {
 
   const updateHabit = useCallback(async (id: string, updates: Partial<Habit>) => {
     if (!user) return;
-    await fetch(`/api/habits/${id}`, {
+    await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/habits/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updates),
@@ -104,7 +104,7 @@ export function HabitProvider({ children }: { children: ReactNode }) {
 
   const deleteHabit = useCallback(async (id: string) => {
     if (!user) return;
-    await fetch(`/api/habits/${id}`, { method: 'DELETE' });
+    await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/habits/${id}`, { method: 'DELETE' });
     setHabits((prev) => prev.filter((h) => h.id !== id));
   }, [user]);
 
@@ -117,13 +117,13 @@ export function HabitProvider({ children }: { children: ReactNode }) {
     const has = habit.completions.includes(dateStr);
     let response;
     if (has) {
-      response = await fetch(`/api/habits/${id}/completion`, {
+      response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/habits/${id}/completion`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ date: dateStr, userId: user._id }),
       });
     } else {
-      response = await fetch(`/api/habits/${id}/completion`, {
+      response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/habits/${id}/completion`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ date: dateStr, userId: user._id }),
@@ -149,7 +149,7 @@ export function HabitProvider({ children }: { children: ReactNode }) {
       const reordered = arr.map((h, i) => ({ ...h, order: i }));
       // Update in background
       reordered.forEach((h) => {
-        fetch(`/api/habits/${h.id}`, {
+        fetch(`${import.meta.env.VITE_API_BASE_URL}/api/habits/${h.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ order: h.order }),
