@@ -20,6 +20,14 @@ const PORT = process.env.PORT || 5000;
 
 app.use(express.json());
 
+app.use(cors({
+  origin: [
+    'https://ah-bit.web.app',
+    'https://ah-bit.firebaseapp.com'
+  ],
+  credentials: true
+}));
+
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
