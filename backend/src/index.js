@@ -1,19 +1,14 @@
-const cors = require('cors');
-app.use(cors({
-  origin: [
-    'https://ah-bit.web.app',
-    'https://ah-bit.firebaseapp.com'
-  ],
-  credentials: true
-}));
+
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const mongoose = require('mongoose');
 
 
 const healthRoutes = require('./routes/health');
 const authRoutes = require('./routes/auth');
 const habitsRoutes = require('./routes/habits');
+
 
 const app = express();
 const PORT = process.env.PORT || 5000;
