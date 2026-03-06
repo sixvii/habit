@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import PasswordInput from "@/components/PasswordInput";
 import { Icon } from "@iconify/react";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -38,8 +39,13 @@ export default function Login() {
             className="w-full bg-secondary text-foreground rounded-xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-muted-foreground/30 transition-all placeholder:text-muted-foreground" />
           <PasswordInput value={password} onChange={setPassword} />
           {error && <p className="text-destructive text-sm text-center">{error}</p>}
-          <button type="submit" disabled={loading}
-            className="w-full bg-foreground text-background font-semibold rounded-xl py-3.5 hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50">
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-foreground text-background font-semibold rounded-xl py-3.5 hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 inline-flex items-center justify-center gap-2"
+            aria-busy={loading}
+          >
+            {loading && <Spinner className="h-4 w-4 text-background" />}
             {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>

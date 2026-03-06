@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HABIT_COLORS, HABIT_ICONS } from "@/types/habit";
 import { useHabits } from "@/contexts/HabitContext";
 import type { Habit } from "@/types/habit";
+import { Spinner } from "@/components/ui/spinner";
 
 interface CreateHabitModalProps {
   open: boolean;
@@ -21,16 +22,24 @@ export default function CreateHabitModal({ open, onClose, editHabit }: CreateHab
   const [reminderEnabled, setReminderEnabled] = useState(editHabit?.reminderEnabled || false);
   const [reminderTime, setReminderTime] = useState(editHabit?.reminderTime || "09:00");
   const [repeatDays, setRepeatDays] = useState<number[]>(editHabit?.repeatDays || [0, 1, 2, 3, 4, 5, 6]);
+  const [saving, setSaving] = useState(false);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!name.trim()) return;
+    if (saving) return;
+
+    setSaving(true);
     const data = { name: name.trim(), icon, colorId, reminderEnabled, reminderTime, repeatDays };
-    if (editHabit) {
-      updateHabit(editHabit.id, data);
-    } else {
-      addHabit(data);
+    try {
+      if (editHabit) {
+        await updateHabit(editHabit.id, data);
+      } else {
+        await addHabit(data);
+      }
+      onClose();
+    } finally {
+      setSaving(false);
     }
-    onClose();
   };
 
   const toggleDay = (day: number) => {
@@ -166,10 +175,12 @@ export default function CreateHabitModal({ open, onClose, editHabit }: CreateHab
 
             <button
               onClick={handleSave}
-              disabled={!name.trim()}
-              className="w-full bg-foreground text-background font-semibold rounded-xl py-3.5 hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-40"
+              disabled={!name.trim() || saving}
+              className="w-full bg-foreground text-background font-semibold rounded-xl py-3.5 hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-40 inline-flex items-center justify-center gap-2"
+              aria-busy={saving}
             >
-              {editHabit ? "Save Changes" : "Create Habit"}
+              {saving && <Spinner className="h-4 w-4 text-background" />}
+              {saving ? "Saving..." : editHabit ? "Save Changes" : "Create Habit"}
             </button>
           </motion.div>
         </motion.div>

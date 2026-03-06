@@ -35,7 +35,7 @@
   }
 
   .dark {
-    --background: 0 0% 11%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 100%;
     --card: 0 0% 15%;
     --card-foreground: 0 0% 100%;
@@ -72,10 +72,22 @@
 
   html {
     font-size: 15px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-background text-foreground font-poppins antialiased;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 }
 
@@ -104,5 +116,28 @@
 
   .auth-container {
     @apply w-full max-w-md mx-auto px-6;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Keep mobile scrolling enabled but hide visible scrollbars. */
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 }
